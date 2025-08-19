@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* --------- VARIÁVEIS ORDINUS --------- */
+:root {
+  --ordinus-green: #2faa58;
+  --ordinus-yellow: #ffe24b;
+  --ordinus-blue: #325b93;
+
+  --background: #0b0c10;
+  --foreground: #f5f7fa;
+  --card: #16181d;
+  --card-foreground: #f5f7fa;
+  --primary: var(--ordinus-yellow);
+  --primary-foreground: #1d242e;
+  --secondary: #252932;
+  --secondary-foreground: #fafafa;
+  --accent: var(--ordinus-green);
+  --accent-foreground: #f8fafc;
+  --muted: #16181d;
+  --muted-foreground: #b6c2da;
+  --border: #232836;
+  --input: #1d2029;
+  --ring: var(--ordinus-blue);
+  --radius: 0.75rem;
+  --font-sans: 'Inter', 'SF Pro Display', 'Roboto', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Mono', monospace;
+}
+
+.dark {
+  --background: #101119;
+  --foreground: #f3f6fa;
+  --card: #191b23;
+  --primary: var(--ordinus-yellow);
+  --secondary: #20232d;
+  --accent: var(--ordinus-green);
+  --border: #242939;
+  --input: #22242d;
+  --ring: var(--ordinus-blue);
+}
+
+/* --------- RESET & BASE --------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+body {
+  background: linear-gradient(120deg, #0b0c10 60%, #191b23 100%);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  font-feature-settings: "cv11", "ss01";
+  letter-spacing: -0.01em;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+a {
+  color: var(--ordinus-blue);
+  text-underline-offset: 2px;
+  transition: all 0.2s;
+}
+a:hover {
+  color: var(--ordinus-green);
+}
+
+/* --------- ANIMAÇÕES PREMIUM --------- */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.27; }
+  50% { opacity: 0.45; }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 4s infinite;
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(30px);}
+  to { opacity: 1; transform: none;}
+}
+.animate-fadein {
+  animation: fadein 1s cubic-bezier(.33,.44,.58,1.01) both;
+}
+
+/* --------- BOTÕES PREMIUM --------- */
+.btn-primary {
+  background: linear-gradient(90deg, var(--ordinus-yellow), var(--ordinus-green));
+  color: var(--primary-foreground);
+  border-radius: 2rem;
+  font-weight: 600;
+  box-shadow: 0 4px 20px 0 #ffe24b33;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+  background: linear-gradient(90deg, var(--ordinus-green), var(--ordinus-blue));
+  color: var(--foreground);
+  box-shadow: 0 8px 28px 0 #325b9333;
+}
+
+.btn-outline {
+  border: 1.5px solid var(--ordinus-blue);
+  color: var(--ordinus-blue);
+  background: transparent;
+  border-radius: 2rem;
+  font-weight: 600;
+  transition: color 0.2s, border 0.2s;
+}
+.btn-outline:hover {
+  color: var(--ordinus-yellow);
+  border-color: var(--ordinus-yellow);
+}
+
+/* --------- CARDS E ELEMENTOS --------- */
+.card-premium {
+  background: linear-gradient(120deg, #191b23 80%, #252932 100%);
+  border: 1.5px solid #232836;
+  box-shadow: 0 4px 32px 0 #10111918;
+  border-radius: 2.2rem;
+}
+
+::-webkit-scrollbar {
+  background: transparent;
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #1d2029;
+  border-radius: 4px;
+}
